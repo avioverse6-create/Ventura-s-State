@@ -12,6 +12,7 @@
 #include <cstdint>
 #include <cstdlib>
 #include <string>
+#include <cstring>
 #define LOGE(...) __android_log_print(ANDROID_LOG_ERROR,"Ventura",__VA_ARGS__)
 #define PI 3.14159265359f
 struct V{float x,y,z,u,v,r,g,b;};

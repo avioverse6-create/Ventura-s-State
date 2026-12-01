@@ -64,8 +64,8 @@ def glb_mesh(url, prefix, target_height):
         y = (p[1] - min_y) * scale
         z = (p[2] - cz) * scale
         vertices.extend(struct.pack("<8f", x, y, z, uv[0], 1.0 - uv[1], 1.0, 1.0, 1.0))
-    os.makedirs(os.path.join(OUT, "models"), exist_ok=True)
-    with open(os.path.join(OUT, "models", prefix + ".mesh"), "wb") as out:
+    MODEL_OUT = "app/src/main/assets/models"\n    os.makedirs(MODEL_OUT, exist_ok=True)
+    with open(os.path.join(MODEL_OUT, prefix + ".mesh"), "wb") as out:
         out.write(b"VSM1" + struct.pack("<I", len(indices)) + vertices)
 
     material_index = primitive.get("material", 0)
