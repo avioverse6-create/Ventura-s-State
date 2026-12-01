@@ -64,7 +64,8 @@ def glb_mesh(url, prefix, target_height):
         y = (p[1] - min_y) * scale
         z = (p[2] - cz) * scale
         vertices.extend(struct.pack("<8f", x, y, z, uv[0], 1.0 - uv[1], 1.0, 1.0, 1.0))
-    MODEL_OUT = "app/src/main/assets/models"\n    os.makedirs(MODEL_OUT, exist_ok=True)
+    MODEL_OUT = "app/src/main/assets/models"
+    os.makedirs(MODEL_OUT, exist_ok=True)
     with open(os.path.join(MODEL_OUT, prefix + ".mesh"), "wb") as out:
         out.write(b"VSM1" + struct.pack("<I", len(indices)) + vertices)
 
@@ -105,4 +106,12 @@ for asset, target in [
 ]:
     ambientcg(asset, target)
 sky_panorama()
-print("CC0 ambientCG materials and Poly Haven Cloud Layers panorama installed.")
+glb_mesh(
+    "https://cdn.mint.gg/owned-artifacts/05b0e4a6592a82a5a224eeb6b5b90fedd472483c7d316b5e7f5820cb823233da",
+    "house", 3.8
+)
+glb_mesh(
+    "https://cdn.mint.gg/owned-artifacts/3e0e871f942dffad12d1f0ab5a36ac2062cb85eaf1a055085161f86c0555c198",
+    "tree", 4.0
+)
+print("CC0 materials, sky, house and tree models installed.")
