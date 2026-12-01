@@ -1,15 +1,18 @@
-# Ventura's State
+# Ventura's State — winter map prototype
 
-Android third-person winter exploration prototype built with C++17, Android NativeActivity and OpenGL ES 3.0.
+Android NativeActivity + C++17 + OpenGL ES 3.0.
 
-## Current prototype
-- Landscape Android app, EGL lifecycle, OpenGL ES 3.0
-- Third-person follow camera and touch joystick
-- Compact winter scene: snow field, one house, two towers and trees
-- Minimal health/armor HUD
-- Temporary animated character proxy
+## Added in the winter-map pass
+- Five repeating game-art textures: snow ground, compacted snow path, plaster wall, slate roof, tree bark.
+- A compact winter scene: one house, two towers, rows of snow-covered conifers and a central snowy track.
+- Third-person follow camera, landscape layout and a multi-touch virtual joystick.
+- Walking cycle on the temporary character proxy and generated snow-crunch footstep sound.
+- Minimal health and armor bars.
 
-## Not complete yet
-The uploaded Caesar GLB is a static mesh without a skeleton or animation clips and has not yet been committed to the repository. The renderer does not yet load GLB. Actual image textures, footsteps, ambient audio, final HUD and physical-device testing are also pending.
+The textures in this commit are original game-style patterns generated for this project. They are not photographs and are not ripped from Rockstar archives. Existing GTA/SA-MP assets can only be redistributed when the relevant rights permit it.
 
-Do not consider the APK verified until the GitHub Actions build succeeds and it has been tested on Android 16.
+## Character asset
+The uploaded `gta_sa_ceaser.glb` was inspected: it contains one static mesh and an embedded texture, but no skin/skeleton and no animation clips. It is not yet integrated in this renderer. The current player is a temporary animated proxy; proper skeletal animation requires a rigged character or creating a skeleton and skin weights.
+
+## Build
+GitHub Actions builds a debug APK on pushes to `main`. An APK is not considered tested until the workflow succeeds and it has been run on a physical Android 16 device.
